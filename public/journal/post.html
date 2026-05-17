@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal — ékovâ studios</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>window.EKOVA_API = 'https://ekova-studios-api.workers.dev';</script>
+  <style>
+    .post-body { max-width: 720px; margin: 0 auto; }
+    .post-body h1, .post-body h2, .post-body h3 { margin: 2rem 0 1rem; }
+    .post-body p { margin-bottom: 1.25rem; color: var(--fg2); line-height: 1.85; }
+    .post-body ol, .post-body ul { margin: 1rem 0 1.25rem 1.5rem; color: var(--fg2); line-height: 1.85; }
+    .post-body li { margin-bottom: .5rem; }
+    .post-body strong { color: var(--fg1); font-weight: 500; }
+    .post-body blockquote { border-left: 2px solid var(--gold); padding-left: 1.25rem; margin: 1.5rem 0; color: var(--fg2); font-style: italic; }
+  </style>
+</head>
+<body>
+<nav class="nav" role="navigation">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo"><span class="nav-logo-mark">é</span><span class="nav-logo-label">Studios &nbsp;·&nbsp; Cairo</span></a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Studio</a><a href="/areas/" class="nav-link">Areas</a>
+        <a href="/services/" class="nav-link">Services</a><a href="/journal/" class="nav-link active">Journal</a>
+        <a href="/contact/" class="nav-link">Contact</a>
+        <a href="/contact/" class="btn btn-gold btn-sm">Book a shoot</a>
+      </div>
+      <button class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="/" class="nav-mobile-link">Studio</a><a href="/areas/" class="nav-mobile-link">Areas</a>
+  <a href="/services/" class="nav-mobile-link">Services</a><a href="/journal/" class="nav-mobile-link">Journal</a>
+  <a href="/contact/" class="nav-mobile-link">Contact</a>
+  <a href="/contact/" class="btn btn-gold btn-lg" style="margin-top:1rem">Book a shoot</a>
+</div>
+
+<!-- Cover -->
+<div id="post-cover" style="padding-top:var(--nav-h);min-height:50vh;background:var(--midnight);display:flex;align-items:flex-end;position:relative;overflow:hidden">
+  <div id="post-cover-img" style="position:absolute;inset:0;background:var(--midnight)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,var(--midnight) 0%,rgba(18,26,54,.6) 60%,transparent 100%)"></div>
+  <div class="container" style="position:relative;z-index:2;padding-bottom:var(--space-xl)">
+    <a href="/journal/" class="eyebrow text-fg3" style="display:inline-block;margin-bottom:1rem">← Journal</a>
+    <p class="journal-date" id="post-date"></p>
+    <h1 class="display-lg" id="post-title" style="max-width:18ch;margin-top:.5rem"></h1>
+    <div id="post-tags" style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem"></div>
+  </div>
+</div>
+
+<!-- Body -->
+<section class="section">
+  <div class="container">
+    <div class="post-body" id="post-body">
+      <div class="loading-state"><div class="spinner"></div></div>
+    </div>
+    <!-- Excerpt fallback -->
+    <p id="post-excerpt" class="text-fg2" style="max-width:720px;margin:1.5rem auto 0;font-size:1rem;line-height:1.85"></p>
+    <div style="max-width:720px;margin:var(--space-2xl) auto 0;padding-top:var(--space-lg);border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <a href="/journal/" class="btn btn-ghost">← All articles</a>
+      <a href="/contact/" class="btn btn-gold">Book a shoot</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand-mark">é</div><div class="footer-brand-label">Studios &nbsp;·&nbsp; Cairo</div></div>
+      <div><p class="footer-heading">Navigate</p><ul class="footer-links"><li><a href="/" class="footer-link">Studio</a></li><li><a href="/areas/" class="footer-link">Areas</a></li><li><a href="/services/" class="footer-link">Services</a></li><li><a href="/journal/" class="footer-link">Journal</a></li><li><a href="/contact/" class="footer-link">Contact</a></li></ul></div>
+      <div><p class="footer-heading">Almaza</p><ul class="footer-links"><li><a href="tel:+201554414008" class="footer-link">+20 155 441 4008</a></li></ul></div>
+      <div><p class="footer-heading">Hegaz</p><ul class="footer-links"><li><a href="tel:+201507615116" class="footer-link">+20 150 761 5116</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© <span id="footer-year"></span> ékovâ studios.</p></div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+(async function() {
+  const slug = window.location.pathname.replace(/\/journal\//, '').replace(/\//g, '');
+  if (!slug || slug === 'post') { window.location.href = '/journal/'; return; }
+
+  try {
+    const post = await apiFetch(`/api/journal/${encodeURIComponent(slug)}`);
+    document.title = `${post.title} — ékovâ studios`;
+    document.getElementById('post-title').textContent = post.title;
+    document.getElementById('post-date').textContent = formatDate(post.published_at);
+    if (post.cover_image) {
+      const ci = document.getElementById('post-cover-img');
+      ci.style.cssText = `position:absolute;inset:0;background-image:url("${post.cover_image}");background-size:cover;background-position:center;opacity:.35`;
+    }
+    if (post.tags?.length) {
+      document.getElementById('post-tags').innerHTML = post.tags.map(t => `<span class="tag tag-sm">${t}</span>`).join('');
+    }
+    const body = document.getElementById('post-body');
+    if (post.body) {
+      body.innerHTML = post.body;
+    } else if (post.excerpt) {
+      body.innerHTML = '';
+      document.getElementById('post-excerpt').textContent = post.excerpt;
+    } else {
+      body.innerHTML = '<p class="text-fg3">No content available.</p>';
+    }
+
+    // SEO
+    document.title = `${post.title} — ékovâ studios Journal`;
+    setMeta('description', post.excerpt || '');
+    setMeta('og:title', post.title);
+    setMeta('og:description', post.excerpt || '');
+    if (post.cover_image) setMeta('og:image', post.cover_image);
+  } catch {
+    document.getElementById('post-body').innerHTML = '<p class="text-fg3" style="text-align:center;padding:3rem 0">Post not found. <a href="/journal/" style="color:var(--gold)">Back to journal →</a></p>';
+  }
+})();
+</script>
+</body>
+</html>

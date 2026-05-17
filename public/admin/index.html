@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — ékovâ studios</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>window.EKOVA_API = 'https://ekova-studios-api.workers.dev';</script>
+</head>
+<body class="admin-login-page">
+
+<div class="admin-login-box">
+  <div class="admin-login-logo">
+    <span class="admin-login-mark">é</span>
+    <span class="admin-login-label">Admin Panel</span>
+  </div>
+  <div class="admin-login-card">
+    <p class="admin-login-title">Sign in to continue</p>
+    <p class="admin-login-error" id="login-error" role="alert" aria-live="polite"></p>
+    <form id="login-form" novalidate>
+      <div class="admin-form-group">
+        <label class="admin-form-label" for="username">Username</label>
+        <input class="admin-form-input" type="text" id="username" name="username"
+               autocomplete="username" required spellcheck="false" autofocus>
+      </div>
+      <div class="admin-form-group">
+        <label class="admin-form-label" for="password">Password</label>
+        <input class="admin-form-input" type="password" id="password" name="password"
+               autocomplete="current-password" required>
+      </div>
+      <!-- Turnstile widget injected here if configured -->
+      <div id="turnstile-container" style="margin-bottom:1rem"></div>
+      <button type="submit" class="admin-btn admin-btn-primary" style="width:100%;justify-content:center;padding:.85em">
+        <span class="btn-label">Sign in</span>
+      </button>
+    </form>
+  </div>
+  <p style="text-align:center;margin-top:1.5rem;font-size:.75rem;color:var(--admin-fg3)">
+    <a href="/" style="color:var(--admin-fg3);transition:color .2s" onmouseover="this.style.color='var(--admin-gold)'" onmouseout="this.style.color='var(--admin-fg3)'">← Back to site</a>
+  </p>
+</div>
+
+<script src="/assets/js/admin.js"></script>
+</body>
+</html>

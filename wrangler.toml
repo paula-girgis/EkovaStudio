@@ -1,0 +1,32 @@
+name = "ekova-studios-api"
+main = "src/worker.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENVIRONMENT = "production"
+CORS_ORIGIN = "https://ekova-studios.pages.dev"
+TURNSTILE_SITE_KEY = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ekova-studios-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Optional: Uncomment if using R2 for image uploads
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "ekova-studios-media"
+
+# Secrets — set via: wrangler secret put SECRET_NAME
+# JWT_SECRET          — long random string (min 64 chars)
+# ADMIN_SETUP_KEY     — one-time key for first admin account creation
+# TURNSTILE_SECRET    — Cloudflare Turnstile secret key
+
+[dev]
+port = 8787
+local_protocol = "http"

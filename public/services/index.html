@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — ékovâ studios</title>
+  <meta name="description" content="Fashion, product, portrait photography and interview, lifestyle, podcast, reel videography in Cairo.">
+  <meta property="og:title" content="Services — ékovâ studios">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>window.EKOVA_API = 'https://ekova-studios-api.workers.dev';</script>
+</head>
+<body>
+
+<nav class="nav" role="navigation">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo"><span class="nav-logo-mark">é</span><span class="nav-logo-label">Studios &nbsp;·&nbsp; Cairo</span></a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Studio</a>
+        <a href="/areas/" class="nav-link">Areas</a>
+        <a href="/services/" class="nav-link active">Services</a>
+        <a href="/journal/" class="nav-link">Journal</a>
+        <a href="/contact/" class="nav-link">Contact</a>
+        <a href="/contact/" class="btn btn-gold btn-sm">Book a shoot</a>
+      </div>
+      <button class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="/" class="nav-mobile-link">Studio</a>
+  <a href="/areas/" class="nav-mobile-link">Areas</a>
+  <a href="/services/" class="nav-mobile-link">Services</a>
+  <a href="/journal/" class="nav-mobile-link">Journal</a>
+  <a href="/contact/" class="nav-mobile-link">Contact</a>
+  <a href="/contact/" class="btn btn-gold btn-lg" style="margin-top:1rem">Book a shoot</a>
+</div>
+
+<!-- Page Header -->
+<header class="page-header">
+  <div class="container">
+    <p class="eyebrow eyebrow-gold reveal">What we do</p>
+    <div class="divider" style="margin:1rem 0"></div>
+    <h1 class="display-xl reveal reveal-delay-1">Services.</h1>
+    <p class="text-fg2 reveal reveal-delay-2" style="max-width:50ch;margin-top:1rem;font-size:.9375rem;line-height:1.8">
+      Photography and videography across two disciplines — built for brands, creators, and anyone who needs the frame to be right.
+    </p>
+  </div>
+</header>
+
+<!-- Category Filter -->
+<div style="background:var(--midnight);border-bottom:1px solid rgba(255,255,255,0.05);position:sticky;top:var(--nav-h);z-index:100;padding:1rem 0">
+  <div class="container">
+    <div class="filter-tabs" id="category-filters">
+      <button class="filter-tab active" data-filter="">All</button>
+      <button class="filter-tab" data-filter="photography">Photography</button>
+      <button class="filter-tab" data-filter="videography">Videography</button>
+    </div>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="section">
+  <div class="container">
+    <div id="services-container">
+      <!-- Photography -->
+      <div id="section-photography">
+        <div class="flex items-center gap-sm" style="margin-bottom:var(--space-lg)">
+          <p class="eyebrow">Photography</p>
+          <div style="flex:1;height:1px;background:rgba(255,255,255,0.06)"></div>
+        </div>
+        <div class="grid-3" id="photo-grid">
+          <div class="service-card reveal" style="min-height:280px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite"></div>
+          <div class="service-card reveal" style="min-height:280px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite;animation-delay:.15s"></div>
+          <div class="service-card reveal" style="min-height:280px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite;animation-delay:.3s"></div>
+        </div>
+      </div>
+
+      <!-- Videography -->
+      <div id="section-videography" style="margin-top:var(--space-3xl)">
+        <div class="flex items-center gap-sm" style="margin-bottom:var(--space-lg)">
+          <p class="eyebrow">Videography</p>
+          <div style="flex:1;height:1px;background:rgba(255,255,255,0.06)"></div>
+        </div>
+        <div class="grid-4" id="video-grid">
+          <div class="service-card reveal" style="min-height:260px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite"></div>
+          <div class="service-card reveal" style="min-height:260px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite;animation-delay:.1s"></div>
+          <div class="service-card reveal" style="min-height:260px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite;animation-delay:.2s"></div>
+          <div class="service-card reveal" style="min-height:260px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite;animation-delay:.3s"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="section" style="background:var(--midnight)">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Portfolio</p>
+      <div class="divider"></div>
+      <h2 class="display-md" style="margin-top:.75rem">Selected work</h2>
+    </div>
+    <!-- Gallery filter -->
+    <div class="filter-tabs" id="gallery-filters" style="margin-bottom:var(--space-xl)">
+      <button class="filter-tab active" data-filter="">All</button>
+      <button class="filter-tab" data-filter="fashion">Fashion</button>
+      <button class="filter-tab" data-filter="product">Product</button>
+      <button class="filter-tab" data-filter="portrait">Portrait</button>
+      <button class="filter-tab" data-filter="interview">Interview</button>
+      <button class="filter-tab" data-filter="lifestyle">Lifestyle</button>
+      <button class="filter-tab" data-filter="podcast">Podcast</button>
+      <button class="filter-tab" data-filter="reel">Reel</button>
+    </div>
+    <div class="gallery-grid" id="gallery-main"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="text-align:center">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow eyebrow-gold">Let's work together</p>
+      <div class="divider divider-center" style="margin:1rem auto"></div>
+      <h2 class="display-md" style="margin:0 auto .75rem;max-width:14ch">Tell us what you're making.</h2>
+      <p class="text-fg2" style="max-width:40ch;margin:.5rem auto 2rem;font-size:.9375rem;line-height:1.8">
+        We'll help you plan the session, pick the right area, and get the shot.
+      </p>
+      <a href="/contact/" class="btn btn-gold btn-lg">Book a session</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand-mark">é</div><div class="footer-brand-label">Studios &nbsp;·&nbsp; Cairo</div><p class="footer-tagline">Cairo's studio for the moments worth keeping.</p></div>
+      <div><p class="footer-heading">Navigate</p><ul class="footer-links"><li><a href="/" class="footer-link">Studio</a></li><li><a href="/areas/" class="footer-link">Areas</a></li><li><a href="/services/" class="footer-link">Services</a></li><li><a href="/journal/" class="footer-link">Journal</a></li><li><a href="/contact/" class="footer-link">Contact</a></li></ul></div>
+      <div><p class="footer-heading">Almaza</p><ul class="footer-links"><li class="footer-link" style="cursor:default">Almaza, Cairo</li><li><a href="tel:+201554414008" class="footer-link">+20 155 441 4008</a></li></ul></div>
+      <div><p class="footer-heading">Hegaz</p><ul class="footer-links"><li class="footer-link" style="cursor:default">Hegaz, Cairo</li><li><a href="tel:+201507615116" class="footer-link">+20 150 761 5116</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© <span id="footer-year"></span> ékovâ studios. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<div class="lightbox"><button class="lightbox-close" aria-label="Close">✕</button><img class="lightbox-img" src="" alt=""></div>
+<style>@keyframes pulse{0%,100%{opacity:.4}50%{opacity:.7}}</style>
+<script src="/assets/js/main.js"></script>
+<script>
+document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+const ICONS = {
+  camera: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+  product:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>`,
+  person: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>`,
+  video:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`,
+  layers:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
+  mic:   `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>`,
+  play:  `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3l14 9-14 9V3z"/></svg>`,
+};
+const ICON_MAP = { fashion:'camera', product:'product', portrait:'person', personal:'person', interview:'video', lifestyle:'layers', podcast:'mic', reel:'play' };
+
+function serviceCardHTML(s, delay = 0) {
+  const iconKey = ICON_MAP[s.slug] || ICON_MAP[s.name?.toLowerCase()] || 'camera';
+  const features = Array.isArray(s.features) ? s.features : [];
+  return `
+    <div class="service-card reveal${delay ? ` reveal-delay-${delay}` : ''}">
+      <div class="service-card-icon">${ICONS[iconKey] || ICONS.camera}</div>
+      <h3 class="display-sm">${s.name}</h3>
+      ${s.description ? `<p class="text-fg2" style="font-size:.875rem;line-height:1.7">${s.description}</p>` : ''}
+      ${features.length ? `<div class="service-features">${features.map(f => `<div class="service-feature">${f}</div>`).join('')}</div>` : ''}
+      <a href="/contact/?service=${encodeURIComponent(s.slug)}" class="btn btn-outline btn-sm" style="margin-top:var(--space-md);align-self:flex-start">Enquire →</a>
+    </div>
+  `;
+}
+
+async function loadServices() {
+  try {
+    const [photo, video] = await Promise.all([
+      apiFetch('/api/services?category=photography'),
+      apiFetch('/api/services?category=videography'),
+    ]);
+    document.getElementById('photo-grid').innerHTML = photo.length
+      ? photo.map((s, i) => serviceCardHTML(s, i)).join('')
+      : '<p class="text-fg3">No photography services.</p>';
+    document.getElementById('video-grid').innerHTML = video.length
+      ? video.map((s, i) => serviceCardHTML(s, i)).join('')
+      : '<p class="text-fg3">No videography services.</p>';
+
+    // re-trigger reveals
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+      new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');}}), {threshold:.1}).observe(el);
+    });
+  } catch {}
+}
+
+// Category filter
+document.querySelectorAll('#category-filters .filter-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#category-filters .filter-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const f = tab.dataset.filter;
+    document.getElementById('section-photography').style.display = (!f || f === 'photography') ? '' : 'none';
+    document.getElementById('section-videography').style.display = (!f || f === 'videography') ? '' : 'none';
+  });
+});
+
+// Gallery filter
+let galleryCategory = '';
+document.querySelectorAll('#gallery-filters .filter-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#gallery-filters .filter-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    galleryCategory = tab.dataset.filter || '';
+    loadGallery(document.getElementById('gallery-main'), galleryCategory);
+  });
+});
+
+loadServices();
+loadGallery(document.getElementById('gallery-main'));
+loadSEO('services');
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — ékovâ studios</title>
+  <meta name="description" content="Book a studio session or get in touch with ékovâ studios, Cairo.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>window.EKOVA_API = 'https://ekova-studios-api.workers.dev';</script>
+</head>
+<body>
+
+<nav class="nav" role="navigation">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo"><span class="nav-logo-mark">é</span><span class="nav-logo-label">Studios &nbsp;·&nbsp; Cairo</span></a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Studio</a>
+        <a href="/areas/" class="nav-link">Areas</a>
+        <a href="/services/" class="nav-link">Services</a>
+        <a href="/journal/" class="nav-link">Journal</a>
+        <a href="/contact/" class="nav-link active">Contact</a>
+        <a href="/contact/" class="btn btn-gold btn-sm">Book a shoot</a>
+      </div>
+      <button class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="/" class="nav-mobile-link">Studio</a>
+  <a href="/areas/" class="nav-mobile-link">Areas</a>
+  <a href="/services/" class="nav-mobile-link">Services</a>
+  <a href="/journal/" class="nav-mobile-link">Journal</a>
+  <a href="/contact/" class="nav-mobile-link">Contact</a>
+  <a href="/contact/" class="btn btn-gold btn-lg" style="margin-top:1rem">Book a shoot</a>
+</div>
+
+<header class="page-header">
+  <div class="container">
+    <p class="eyebrow eyebrow-gold reveal">Get in touch</p>
+    <div class="divider" style="margin:1rem 0"></div>
+    <h1 class="display-xl reveal reveal-delay-1">Book a shoot.</h1>
+    <p class="text-fg2 reveal reveal-delay-2" style="max-width:48ch;margin-top:1rem;font-size:.9375rem;line-height:1.8">
+      Fill in the form and we'll be in touch within the hour. Or call us directly.
+    </p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Form -->
+      <div class="reveal">
+        <form id="contact-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="name">Your name *</label>
+            <input class="form-input" type="text" id="name" name="name" required autocomplete="name" placeholder="Full name">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-input" type="email" id="email" name="email" autocomplete="email" placeholder="you@email.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone / WhatsApp</label>
+              <input class="form-input" type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+20 ···">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="form-group">
+              <label class="form-label" for="service">Service</label>
+              <select class="form-input form-select" id="service" name="service">
+                <option value="">Select a service</option>
+                <optgroup label="Photography">
+                  <option value="Fashion">Fashion</option>
+                  <option value="Product">Product</option>
+                  <option value="Personal / Portrait">Personal / Portrait</option>
+                </optgroup>
+                <optgroup label="Videography">
+                  <option value="Interview">Interview</option>
+                  <option value="Life Style">Life Style</option>
+                  <option value="Podcast">Podcast</option>
+                  <option value="Reel">Reel</option>
+                </optgroup>
+                <option value="Studio Hire">Studio Hire Only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="branch">Branch</label>
+              <select class="form-input form-select" id="branch" name="branch">
+                <option value="">Any branch</option>
+                <option value="Almaza">Almaza</option>
+                <option value="Hegaz">Hegaz</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Tell us about your project *</label>
+            <textarea class="form-input form-textarea" id="message" name="message" required placeholder="What are you shooting? When? Any specific requirements?" rows="5"></textarea>
+          </div>
+          <!-- Cloudflare Turnstile (appears when TURNSTILE_SITE_KEY is set) -->
+          <div id="turnstile-container" style="margin-bottom:1rem"></div>
+          <button type="submit" class="btn btn-gold btn-lg w-full">Send enquiry</button>
+        </form>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="reveal reveal-delay-1">
+        <h2 class="display-sm" style="margin-bottom:var(--space-lg)">Reach us directly</h2>
+
+        <div class="branch-card">
+          <p class="branch-name">Almaza Branch</p>
+          <p class="branch-phone"><a href="tel:+201554414008">+20 155 441 4008</a></p>
+          <p class="text-fg3" style="font-size:.875rem">Call or WhatsApp</p>
+          <div style="display:flex;gap:.75rem;margin-top:.5rem">
+            <a href="tel:+201554414008" class="btn btn-outline btn-sm">Call</a>
+            <a href="https://wa.me/201554414008" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp →</a>
+          </div>
+        </div>
+
+        <div class="branch-card">
+          <p class="branch-name">Hegaz Branch</p>
+          <p class="branch-phone"><a href="tel:+201507615116">+20 150 761 5116</a></p>
+          <p class="text-fg3" style="font-size:.875rem">Call or WhatsApp</p>
+          <div style="display:flex;gap:.75rem;margin-top:.5rem">
+            <a href="tel:+201507615116" class="btn btn-outline btn-sm">Call</a>
+            <a href="https://wa.me/201507615116" target="_blank" rel="noopener" class="btn btn-outline btn-sm">WhatsApp →</a>
+          </div>
+        </div>
+
+        <div style="margin-top:var(--space-lg)">
+          <p class="eyebrow" style="margin-bottom:.75rem">Follow us</p>
+          <a href="https://www.instagram.com/ekova_studios" target="_blank" rel="noopener"
+             class="flex items-center gap-sm" style="color:var(--fg2);transition:color .3s;width:fit-content"
+             onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--fg2)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span style="font-size:.875rem">@ekova_studios</span>
+          </a>
+        </div>
+
+        <div style="margin-top:var(--space-xl);padding:var(--space-lg);background:var(--ink);border:1px solid rgba(255,255,255,0.06);border-radius:12px">
+          <p class="eyebrow eyebrow-gold" style="margin-bottom:.75rem">We respond fast</p>
+          <p class="text-fg2" style="font-size:.875rem;line-height:1.7">We typically respond within the hour during studio hours. For urgent bookings, call or WhatsApp directly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand-mark">é</div><div class="footer-brand-label">Studios &nbsp;·&nbsp; Cairo</div><p class="footer-tagline">Cairo's studio for the moments worth keeping.</p></div>
+      <div><p class="footer-heading">Navigate</p><ul class="footer-links"><li><a href="/" class="footer-link">Studio</a></li><li><a href="/areas/" class="footer-link">Areas</a></li><li><a href="/services/" class="footer-link">Services</a></li><li><a href="/journal/" class="footer-link">Journal</a></li><li><a href="/contact/" class="footer-link">Contact</a></li></ul></div>
+      <div><p class="footer-heading">Almaza</p><ul class="footer-links"><li class="footer-link" style="cursor:default">Almaza, Cairo</li><li><a href="tel:+201554414008" class="footer-link">+20 155 441 4008</a></li></ul></div>
+      <div><p class="footer-heading">Hegaz</p><ul class="footer-links"><li class="footer-link" style="cursor:default">Hegaz, Cairo</li><li><a href="tel:+201507615116" class="footer-link">+20 150 761 5116</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© <span id="footer-year"></span> ékovâ studios.</p></div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+// Pre-fill service/area from URL params
+const p = new URLSearchParams(window.location.search);
+if (p.get('service')) {
+  const sel = document.getElementById('service');
+  for (const opt of sel.options) {
+    if (opt.value.toLowerCase() === p.get('service').toLowerCase()) { opt.selected = true; break; }
+  }
+}
+if (p.get('branch')) {
+  const sel = document.getElementById('branch');
+  for (const opt of sel.options) {
+    if (opt.value.toLowerCase() === p.get('branch').toLowerCase()) { opt.selected = true; break; }
+  }
+}
+
+// Load Turnstile if site key is set
+(async function() {
+  try {
+    const settings = await getSettings();
+    const key = settings.turnstile_site_key;
+    if (key) {
+      const container = document.getElementById('turnstile-container');
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      script.async = true;
+      document.head.appendChild(script);
+      script.onload = () => {
+        container.innerHTML = `<div class="cf-turnstile" data-sitekey="${key}" data-theme="dark"></div>`;
+      };
+    }
+  } catch {}
+  loadSEO('contact');
+})();
+</script>
+</body>
+</html>

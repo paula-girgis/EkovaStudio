@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal — ékovâ Admin</title><meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>window.EKOVA_API = 'https://ekova-studios-api.workers.dev';</script>
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="admin-sidebar-logo"><span class="admin-sidebar-mark">é</span><span class="admin-sidebar-label">Admin</span></div>
+    <nav class="admin-nav">
+      <p class="admin-nav-section">Overview</p>
+      <a href="/admin/dashboard.html" class="admin-nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+      <p class="admin-nav-section">Content</p>
+      <a href="/admin/services.html" class="admin-nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Services</a>
+      <a href="/admin/areas.html" class="admin-nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Areas</a>
+      <a href="/admin/gallery.html" class="admin-nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Gallery</a>
+      <a href="/admin/journal.html" class="admin-nav-link active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Journal</a>
+      <p class="admin-nav-section">Inbox</p>
+      <a href="/admin/submissions.html" class="admin-nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Submissions<span id="unread-badge" class="admin-sidebar-badge" style="display:none">0</span></a>
+      <p class="admin-nav-section">Settings</p>
+      <a href="/admin/seo.html" class="admin-nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>SEO</a>
+      <a href="/admin/settings.html" class="admin-nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <p class="admin-sidebar-user" id="admin-username">—</p>
+      <button data-logout class="admin-btn admin-btn-ghost admin-btn-sm" style="width:100%;justify-content:center">Sign out</button>
+    </div>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-header">
+      <div style="display:flex;align-items:center;gap:1rem">
+        <button class="admin-burger" id="admin-burger" aria-label="Toggle sidebar"><span></span><span></span><span></span></button>
+        <p class="admin-page-title">Journal</p>
+      </div>
+      <a href="/journal/" target="_blank" class="admin-btn admin-btn-ghost admin-btn-sm">View journal →</a>
+    </header>
+    <main class="admin-content">
+      <div class="admin-section-header">
+        <h2 class="admin-section-title">Journal Posts</h2>
+        <button id="add-post-btn" class="admin-btn admin-btn-primary">+ New post</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Title</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="journal-tbody">
+            <tr><td colspan="4" style="text-align:center;padding:2rem"><div class="spinner" style="margin:0 auto"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="/assets/js/admin.js"></script>
+<script>
+document.getElementById('admin-burger')?.addEventListener('click', () => document.getElementById('admin-sidebar').classList.toggle('open'));
+const token = localStorage.getItem('ekova_admin_token');
+if (token) { try { const p = JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); document.getElementById('admin-username').textContent = p.username||'—'; } catch {} }
+</script>
+</body>
+</html>

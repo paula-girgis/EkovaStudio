@@ -1,0 +1,11 @@
+# Cloudflare Pages redirects
+# Clean URLs — trailing slash normalization is handled by Pages automatically
+
+# Admin direct URL
+/admin  /admin/index.html  302
+
+# Journal single post — catch-all to SPA-style page
+/journal/:slug/  /journal/post.html  200
+
+# 404 fallback
+/*  /404.html  404

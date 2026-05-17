@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal — ékovâ studios</title>
+  <meta name="description" content="Studio journal, behind-the-scenes and creative inspiration from ékovâ studios, Cairo.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>window.EKOVA_API = 'https://ekova-studios-api.workers.dev';</script>
+</head>
+<body>
+
+<nav class="nav" role="navigation">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo"><span class="nav-logo-mark">é</span><span class="nav-logo-label">Studios &nbsp;·&nbsp; Cairo</span></a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Studio</a>
+        <a href="/areas/" class="nav-link">Areas</a>
+        <a href="/services/" class="nav-link">Services</a>
+        <a href="/journal/" class="nav-link active">Journal</a>
+        <a href="/contact/" class="nav-link">Contact</a>
+        <a href="/contact/" class="btn btn-gold btn-sm">Book a shoot</a>
+      </div>
+      <button class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="/" class="nav-mobile-link">Studio</a>
+  <a href="/areas/" class="nav-mobile-link">Areas</a>
+  <a href="/services/" class="nav-mobile-link">Services</a>
+  <a href="/journal/" class="nav-mobile-link">Journal</a>
+  <a href="/contact/" class="nav-mobile-link">Contact</a>
+  <a href="/contact/" class="btn btn-gold btn-lg" style="margin-top:1rem">Book a shoot</a>
+</div>
+
+<header class="page-header">
+  <div class="container">
+    <p class="eyebrow eyebrow-gold reveal">From the studio</p>
+    <div class="divider" style="margin:1rem 0"></div>
+    <h1 class="display-xl reveal reveal-delay-1">Journal.</h1>
+    <p class="text-fg2 reveal reveal-delay-2" style="max-width:48ch;margin-top:1rem;font-size:.9375rem;line-height:1.8">
+      Notes, behind-the-scenes, and ideas from ékovâ studios.
+    </p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-3" id="journal-grid">
+      <div class="journal-card" style="height:360px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite"></div>
+      <div class="journal-card" style="height:360px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite;animation-delay:.15s"></div>
+      <div class="journal-card" style="height:360px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite;animation-delay:.3s"></div>
+    </div>
+    <div class="flex justify-center" style="margin-top:var(--space-xl)">
+      <button id="load-more" class="btn btn-outline" style="display:none">Load more</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand-mark">é</div><div class="footer-brand-label">Studios &nbsp;·&nbsp; Cairo</div><p class="footer-tagline">Cairo's studio for the moments worth keeping.</p></div>
+      <div><p class="footer-heading">Navigate</p><ul class="footer-links"><li><a href="/" class="footer-link">Studio</a></li><li><a href="/areas/" class="footer-link">Areas</a></li><li><a href="/services/" class="footer-link">Services</a></li><li><a href="/journal/" class="footer-link">Journal</a></li><li><a href="/contact/" class="footer-link">Contact</a></li></ul></div>
+      <div><p class="footer-heading">Almaza</p><ul class="footer-links"><li class="footer-link" style="cursor:default">Almaza, Cairo</li><li><a href="tel:+201554414008" class="footer-link">+20 155 441 4008</a></li></ul></div>
+      <div><p class="footer-heading">Hegaz</p><ul class="footer-links"><li class="footer-link" style="cursor:default">Hegaz, Cairo</li><li><a href="tel:+201507615116" class="footer-link">+20 150 761 5116</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© <span id="footer-year"></span> ékovâ studios.</p></div>
+  </div>
+</footer>
+
+<style>@keyframes pulse{0%,100%{opacity:.4}50%{opacity:.7}}</style>
+<script src="/assets/js/main.js"></script>
+<script>
+document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+let offset = 0;
+const LIMIT = 9;
+
+async function loadPosts(append = false) {
+  const grid = document.getElementById('journal-grid');
+  if (!append) {
+    grid.innerHTML = `
+      <div class="journal-card" style="height:360px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite"></div>
+      <div class="journal-card" style="height:360px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite;animation-delay:.15s"></div>
+      <div class="journal-card" style="height:360px;background:var(--ink);animation:pulse 1.5s ease-in-out infinite;animation-delay:.3s"></div>
+    `;
+  }
+  try {
+    const posts = await apiFetch(`/api/journal?limit=${LIMIT}&offset=${offset}`);
+    const postsHTML = posts.map((p, i) => `
+      <a href="/journal/${p.slug}/" class="journal-card reveal${i > 0 ? ` reveal-delay-${Math.min(i,4)}` : ''}">
+        <div class="journal-card-image">
+          ${p.cover_image
+            ? `<img src="${p.cover_image}" alt="${p.title || ''}" loading="lazy">`
+            : `<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--carbon),var(--ink));display:flex;align-items:center;justify-content:center"><span class="eyebrow" style="color:var(--fg4)">Journal</span></div>`
+          }
+        </div>
+        <div class="journal-card-body">
+          <p class="journal-date">${formatDate(p.published_at)}</p>
+          <h2 class="display-sm" style="font-size:1.15rem">${p.title}</h2>
+          ${p.excerpt ? `<p class="text-fg2" style="font-size:.875rem;margin-top:.5rem;line-height:1.7">${p.excerpt}</p>` : ''}
+          ${p.tags?.length ? `<div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem">${p.tags.map(t => `<span class="tag tag-sm">${t}</span>`).join('')}</div>` : ''}
+        </div>
+      </a>
+    `).join('');
+
+    if (!append) {
+      grid.innerHTML = postsHTML || '<p class="text-fg3" style="grid-column:1/-1;text-align:center;padding:3rem 0">No posts yet.</p>';
+    } else {
+      grid.insertAdjacentHTML('beforeend', postsHTML);
+    }
+
+    offset += posts.length;
+    document.getElementById('load-more').style.display = posts.length === LIMIT ? '' : 'none';
+
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+      new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');}}), {threshold:.1}).observe(el);
+    });
+  } catch {
+    if (!append) grid.innerHTML = '<p class="text-fg3" style="grid-column:1/-1;text-align:center;padding:3rem 0">Could not load posts.</p>';
+  }
+}
+
+document.getElementById('load-more').addEventListener('click', () => loadPosts(true));
+loadPosts();
+loadSEO('journal');
+</script>
+</body>
+</html>

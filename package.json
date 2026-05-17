@@ -1,0 +1,19 @@
+{
+  "name": "ekova-studios",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create ekova-studios-db",
+    "db:migrate": "wrangler d1 execute ekova-studios-db --file=database/migrations/001_schema.sql",
+    "db:seed": "wrangler d1 execute ekova-studios-db --file=database/migrations/002_seed.sql",
+    "db:migrate:local": "wrangler d1 execute ekova-studios-db --local --file=database/migrations/001_schema.sql",
+    "db:seed:local": "wrangler d1 execute ekova-studios-db --local --file=database/migrations/002_seed.sql",
+    "kv:create": "wrangler kv namespace create CACHE",
+    "pages:deploy": "wrangler pages deploy public --project-name=ekova-studios"
+  },
+  "devDependencies": {
+    "wrangler": "^3.78.0"
+  }
+}

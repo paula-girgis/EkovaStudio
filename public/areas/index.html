@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Areas — ékovâ studios</title>
+  <meta name="description" content="Five lit studio areas across Almaza and Hegaz branches in Cairo. Book by the hour.">
+  <meta property="og:title" content="Studio Areas — ékovâ studios">
+  <meta property="og:description" content="Five ready-to-shoot areas. Hourly hire, full crew support.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>window.EKOVA_API = 'https://ekova-studios-api.workers.dev';</script>
+</head>
+<body>
+
+<nav class="nav" role="navigation">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo"><span class="nav-logo-mark">é</span><span class="nav-logo-label">Studios &nbsp;·&nbsp; Cairo</span></a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Studio</a>
+        <a href="/areas/" class="nav-link active">Areas</a>
+        <a href="/services/" class="nav-link">Services</a>
+        <a href="/journal/" class="nav-link">Journal</a>
+        <a href="/contact/" class="nav-link">Contact</a>
+        <a href="/contact/" class="btn btn-gold btn-sm">Book a shoot</a>
+      </div>
+      <button class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="/" class="nav-mobile-link">Studio</a>
+  <a href="/areas/" class="nav-mobile-link">Areas</a>
+  <a href="/services/" class="nav-mobile-link">Services</a>
+  <a href="/journal/" class="nav-mobile-link">Journal</a>
+  <a href="/contact/" class="nav-mobile-link">Contact</a>
+  <a href="/contact/" class="btn btn-gold btn-lg" style="margin-top:1rem">Book a shoot</a>
+</div>
+
+<!-- Page Header -->
+<header class="page-header">
+  <div class="container">
+    <p class="eyebrow eyebrow-gold reveal">Studio Spaces</p>
+    <div class="divider" style="margin:1rem 0"></div>
+    <h1 class="display-xl reveal reveal-delay-1">Five lit areas.</h1>
+    <p class="text-fg2 reveal reveal-delay-2" style="max-width:50ch;margin-top:1rem;font-size:.9375rem;line-height:1.8">
+      Almaza and Hegaz — hour by hour. Each area is lit, dressed, and ready. Bring your camera, your team, or hire ours.
+    </p>
+  </div>
+</header>
+
+<!-- Filter -->
+<div style="background:var(--midnight);border-bottom:1px solid rgba(255,255,255,0.05);position:sticky;top:var(--nav-h);z-index:100;padding:1rem 0">
+  <div class="container">
+    <div class="filter-tabs" id="branch-filters">
+      <button class="filter-tab active" data-filter="">All Areas</button>
+      <button class="filter-tab" data-filter="almaza">Almaza</button>
+      <button class="filter-tab" data-filter="hegaz">Hegaz</button>
+    </div>
+  </div>
+</div>
+
+<!-- Areas Grid -->
+<section class="section">
+  <div class="container">
+    <div id="areas-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:var(--space-lg)">
+      <!-- loaded by JS -->
+      <div style="background:var(--ink);border-radius:16px;height:420px;animation:pulse 1.5s ease-in-out infinite"></div>
+      <div style="background:var(--ink);border-radius:16px;height:420px;animation:pulse 1.5s ease-in-out infinite;animation-delay:.2s"></div>
+      <div style="background:var(--ink);border-radius:16px;height:420px;animation:pulse 1.5s ease-in-out infinite;animation-delay:.4s"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking CTA -->
+<section class="section" style="background:var(--midnight);text-align:center">
+  <div class="container">
+    <div class="reveal">
+      <p class="eyebrow eyebrow-gold">Ready to shoot?</p>
+      <div class="divider divider-center" style="margin:1rem auto"></div>
+      <h2 class="display-md" style="max-width:12ch;margin:0 auto .75rem">Book your session today.</h2>
+      <p class="text-fg2" style="max-width:42ch;margin:.5rem auto 2rem;font-size:.9375rem;line-height:1.8">
+        Pick your area, tell us what you're shooting, and we'll hold the time for you.
+      </p>
+      <div class="flex justify-center gap-sm" style="flex-wrap:wrap">
+        <a href="/contact/" class="btn btn-gold btn-lg">Book now</a>
+        <a href="tel:+201554414008" class="btn btn-outline btn-lg">Almaza: +20 155 441 4008</a>
+        <a href="tel:+201507615116" class="btn btn-outline btn-lg">Hegaz: +20 150 761 5116</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-mark">é</div>
+        <div class="footer-brand-label">Studios &nbsp;·&nbsp; Cairo</div>
+        <p class="footer-tagline">Cairo's studio for the moments worth keeping.</p>
+        <div class="footer-socials" style="margin-top:var(--space-md)">
+          <a href="https://www.instagram.com/ekova_studios" target="_blank" rel="noopener" class="footer-social" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-heading">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="/" class="footer-link">Studio</a></li>
+          <li><a href="/areas/" class="footer-link">Areas</a></li>
+          <li><a href="/services/" class="footer-link">Services</a></li>
+          <li><a href="/journal/" class="footer-link">Journal</a></li>
+          <li><a href="/contact/" class="footer-link">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Almaza</p>
+        <ul class="footer-links">
+          <li class="footer-link" style="cursor:default">Almaza, Cairo</li>
+          <li><a href="tel:+201554414008" class="footer-link">+20 155 441 4008</a></li>
+          <li><a href="https://wa.me/201554414008" target="_blank" rel="noopener" class="footer-link">WhatsApp →</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Hegaz</p>
+        <ul class="footer-links">
+          <li class="footer-link" style="cursor:default">Hegaz, Cairo</li>
+          <li><a href="tel:+201507615116" class="footer-link">+20 150 761 5116</a></li>
+          <li><a href="https://wa.me/201507615116" target="_blank" rel="noopener" class="footer-link">WhatsApp →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© <span id="footer-year"></span> ékovâ studios. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox"><button class="lightbox-close" aria-label="Close">✕</button><img class="lightbox-img" src="" alt=""></div>
+
+<style>@keyframes pulse{0%,100%{opacity:.4}50%{opacity:.7}}</style>
+<script src="/assets/js/main.js"></script>
+<script>
+document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+let currentBranch = '';
+const params = new URLSearchParams(window.location.search);
+if (params.get('branch')) {
+  currentBranch = params.get('branch');
+  document.querySelectorAll('.filter-tab').forEach(t => {
+    t.classList.toggle('active', (t.dataset.filter || '') === currentBranch);
+  });
+}
+
+async function renderAreas(branch = '') {
+  const grid = document.getElementById('areas-grid');
+  grid.innerHTML = `
+    <div style="background:var(--ink);border-radius:16px;height:420px;animation:pulse 1.5s ease-in-out infinite"></div>
+    <div style="background:var(--ink);border-radius:16px;height:420px;animation:pulse 1.5s ease-in-out infinite;animation-delay:.2s"></div>
+    <div style="background:var(--ink);border-radius:16px;height:420px;animation:pulse 1.5s ease-in-out infinite;animation-delay:.4s"></div>
+  `;
+  try {
+    const qs = branch ? `?branch=${encodeURIComponent(branch)}` : '';
+    const areas = await apiFetch(`/api/areas${qs}`);
+    if (!areas.length) {
+      grid.innerHTML = '<p class="text-fg3" style="padding:3rem 0;text-align:center;grid-column:1/-1">No areas available.</p>';
+      return;
+    }
+    grid.innerHTML = areas.map((a, i) => `
+      <div class="area-card reveal${i > 0 ? ` reveal-delay-${Math.min(i,4)}` : ''}">
+        <div class="area-card-image" style="background:linear-gradient(135deg,var(--carbon),var(--ink))">
+          ${a.image_url
+            ? `<img src="${a.image_url}" alt="${a.name}" loading="lazy">`
+            : `<div class="card-image-placeholder">${a.name}</div>`
+          }
+          <div class="area-card-badge"><span class="tag">${a.branch_name || ''}</span></div>
+        </div>
+        <div class="area-card-body">
+          <h2 class="display-sm">${a.name}</h2>
+          ${a.description ? `<p class="text-fg2" style="font-size:.875rem;margin:.75rem 0;line-height:1.7">${a.description}</p>` : ''}
+          <div class="area-card-meta">
+            ${a.size_sqm ? `<span class="area-meta-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> ${a.size_sqm}m²</span>` : ''}
+            ${a.max_crew ? `<span class="area-meta-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg> Up to ${a.max_crew} crew</span>` : ''}
+          </div>
+          ${a.amenities?.length ? `
+          <div class="area-amenities">
+            ${a.amenities.map(am => `<span class="area-amenity">${am}</span>`).join('')}
+          </div>` : ''}
+          ${a.price_egp_hr ? `
+          <div class="area-price">
+            <span class="area-price-from">From</span>
+            <span class="area-price-value">EGP ${a.price_egp_hr}</span>
+            <span class="area-price-unit">/hr</span>
+          </div>` : ''}
+          <a href="/contact/?area=${encodeURIComponent(a.slug)}" class="btn btn-gold btn-sm" style="margin-top:var(--space-md);align-self:flex-start">Book this area →</a>
+        </div>
+      </div>
+    `).join('');
+
+    // Re-trigger reveal observer
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+      const io2 = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io2.unobserve(e.target); }});
+      }, { threshold: 0.1 });
+      io2.observe(el);
+    });
+  } catch (err) {
+    grid.innerHTML = '<p class="text-fg3" style="padding:3rem 0;text-align:center;grid-column:1/-1">Could not load areas. Please try again.</p>';
+  }
+}
+
+// Filter tabs
+document.querySelectorAll('.filter-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentBranch = tab.dataset.filter || '';
+    renderAreas(currentBranch);
+  });
+});
+
+renderAreas(currentBranch);
+loadSEO('areas');
+</script>
+</body>
+</html>
